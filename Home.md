@@ -153,7 +153,7 @@ Note that hitting a breakpoint stops the Simics process and thus the simulation.
 
 ## Coverage
 
-This section will show an example of how coverage can be displayed in the editor when using the CMake Tools extension in a Simics project. It's CMake Tools extension that provides this functionality, but was in fact implemented in that extension by developers of this extension. This has been merged to the `main` branch but at the time of writing this, a new release of the CMake Tools extension has not been made yet. Therefore, to do this, you currently would have to switch to the Pre-release version of the CMake Tools extension in the VS Code Marketplace.
+This section will show an example of how coverage can be displayed in the editor when using the CMake Tools extension in a Simics project. It's the CMake Tools extension that provides this functionality, but was in fact implemented in that extension by developers of this extension. This has been merged to the `main` branch but at the time of writing this, a new release of the CMake Tools extension has not been made yet. Therefore, to do this, you currently would have to switch to the Pre-release version of the CMake Tools extension in the VS Code Marketplace.
 
 Simics has a CMake Coverage module that can be added to CMake based Simics projects. Of course, one can build their own coverage infrastructure, but the module that is provided by Simics can at least be a starting point. Refer to the "Coverage with GCOV/LCOV" section of the CMake chapter in the Simics documentation for more details on how to use this in a Simics project. Assuming the Coverage module provided by Simics is utilized, in the `settings.json` file of the VS Code Workspace, add the following configuration parameters (where `<cmake-binary-dir>` is replaced by the relative path relative from Workspace Root directory to the top-level CMake build tree, commonly "build"):
 
@@ -171,8 +171,7 @@ Simics has a CMake Coverage module that can be added to CMake based Simics proje
 
 ## Simics Python Awareness
 
-The extension automatically adds applicable paths containing Simics Python libraries to the `` parameter in `settings.json` so that the Python language 
-server in VS Code, Pylance, can provide language server features for Python libraries provided by Simics. This simplifies writing unit tests and platform scripts in Python greatly.
+The extension automatically adds applicable paths containing Simics Python libraries to the `python.analysis.extraPaths` parameter in `settings.json` so that the Python language server in VS Code, Pylance, can provide language server features for Python libraries provided by Simics. This simplifies writing unit tests and platform scripts in Python greatly.
 
 ## Miscellaneous
 
