@@ -72,7 +72,7 @@ The device models must have been built with debug information in order to debug 
 The extension provides something called debug configurations. The `launch.json` file of the VS Code Workspace is populated with debug configurations to enable debugging within VS Code. An example of how to add the debug configurations provided by this extension to a VSCode Workspace is shown below.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/efd4e52a-6b03-4f00-b7e8-4ed6f50b4162" alt="launch.json" width="75%"/>
+  <img src="https://github.com/user-attachments/assets/efd4e52a-6b03-4f00-b7e8-4ed6f50b4162" alt="launch.json" width="90%"/>
 </p>
 
 Here we have populated the `launch.json` file with a `simicsdbg` `launch` debugger and a `simicsdgb` `attach` debugger. Note that the extension includes snippets for these debug configurations which automatically appear when you start typing in the `launch.json` file.
