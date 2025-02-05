@@ -37,7 +37,15 @@ The extension includes several helpful features for writing DML 1.4 code. This i
 
 The extension makes it convenient to write DML 1.4 based code with the help of DLS, syntax highlighting and snippets. DLS provides powerful features such as _Go to Definition_ on types, _Go to references_, syntax error messages in the editor, error messages for templates instantiated incorrectly, a configurable [linter](https://github.com/intel/dml-language-server/blob/main/example_files/example_lint_cfg.README) and more. The implementation of DLS resides in a separate [repo](https://github.com/intel/dml-language-server). Feature requests and bug reports that are related to the language server should be submitted to the [issue tracker](https://github.com/intel/dml-language-server/issues) of that repo.
 
-TODO: Show GIF of DLS error message in editor
+#### Examples
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/abf05a67-c9fa-4b94-98a5-19a676986ad0" alt="syntax" width="75%"/>
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7ecd432f-df4f-4f54-bed4-04abba3d918f" alt="goto" width="75%"/>
+</p>
 
 #### Language Server Requirements
 
