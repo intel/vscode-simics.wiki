@@ -143,6 +143,14 @@ Here we show an example of where have started a Simics process in a CLI, and the
 
 Note that hitting a breakpoint stops the Simics process and thus the simulation. The simulation cannot continue until the debugger continues from the breakpoint. Thus, it is not possible to interact with Simics (for example if the debugging session is of type attach), when the debugger is in a breakpoint.
 
+## Coverage
+
+This is something that is provided by the CMake Tools extension, but was actually implemented in that extension by developers of this extension. This section will show an example of how coverage can be displayed in the editor when using the CMake Tools extension in a Simics project.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7e38da24-536c-4de9-afd7-b49fb66d2a63" alt="coverage" width="90%"/>
+</p>
+
 ## Simics Python Awareness
 
 The extension automatically adds applicable paths containing Simics Python libraries to the `` parameter in `settings.json` so that the Python language 
@@ -156,4 +164,6 @@ The are some helpful commands that are provided by the extension.
 
 The command "Start a new Simics Shell" will start a Simics instance and place it as an editor tab.
 
-TODO: GIF showing this
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f90b5bc0-840c-44bc-9757-d0f6aaf7f070" alt="shell" width="90%"/>
+</p>
