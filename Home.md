@@ -120,24 +120,33 @@ The following section includes some examples of how a mixed language debug sessi
 Let's have a look at starting a mixed language debug session using the `launch` debug configuration that we added earlier. In the GIF below, note that we have added breakpoints in the unit test (s-sample-device.py) at line 30, and another breakpoint in the device model (sample-device-dml.dml) at line 51. Essentially we have breakpoint just before the unit test reads from register `r1`, and then have a breakpoint in the read implementation of the `r1` register in the device model.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/48055d90-ed1b-4807-b98b-fda51fc17f2c" alt="launch_debug" width="75%"/>
+  <img src="https://github.com/user-attachments/assets/48055d90-ed1b-4807-b98b-fda51fc17f2c" alt="launch_debug" width="90%"/>
 </p>
 
 #### Using the CMake Tools Test Explorer View
 
+We can also use the Test Explorer implementation provided by the CMake Tools extension to start a mixed language debug session. It's important here to select the `launch` configuration when prompted to select a debug configuration.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4133b7ce-efe3-4903-aa84-0bfdad0e0a7b" alt="ctest_debug" width="90%"/>
+</p>
 
+#### `attach`
 
+Here we show an example of where have started a Simics process in a CLI, and then we start a mixed language debug session by attaching to the process.
 
-TODO: Show some GIFs of mixed language debugging
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f965d2b2-eeb1-43e0-9e4f-216d28e03a29" alt="attach_debug" width="90%"/>
+</p>
 
-TODO: explain accessing device regs/attrs/ when debugging
+### Notes
 
 Note that hitting a breakpoint stops the Simics process and thus the simulation. The simulation cannot continue until the debugger continues from the breakpoint. Thus, it is not possible to interact with Simics (for example if the debugging session is of type attach), when the debugger is in a breakpoint.
 
 ## Simics Python Awareness
 
-TODO
+The extension automatically adds applicable paths containing Simics Python libraries to the `` parameter in `settings.json` so that the Python language 
+server in VS Code, Pylance, can provide language server features for Python libraries provided by Simics. This simplifies writing unit tests and platform scripts in Python greatly.
 
 ## Miscellaneous
 
