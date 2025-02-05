@@ -55,7 +55,7 @@ The extension needs to know the location of the `dml_compile_commands.json` file
 
 #### Language Server Context
 
-DLS operates on a device level scope. This means that to get the full functionality of DLS, a DML file that has a `device` deceleration must be opened. After this has been done, all the language server features supported by DLS will work accordingly in other DML files as well that are imported by this device.
+DLS operates on a device level scope. This means that to get the full functionality of DLS, a DML file that has a `device` declaration must be opened. After this has been done, all the language server features supported by DLS will work accordingly in other DML files as well that are imported by this device.
 
 #### Linting
 
