@@ -103,7 +103,7 @@ Taking a closer look at the configurations themselves, we see that the snippet f
 }
 ```
 
-,has the program set to `${command:debugger.openFileIf}`. This essentially means that if you start debugging with these configuration (by for example pressing "F5" on the keyboard), it will launch a mixed language debug session from the file among the editor tabs where the type cursor is. Such a file would typically be a unit test for a device model, or a script that would perhaps launch a Simics target. One can of course hard-code this field to the absolute path of say a unit test. The `ctest` ensures that this debug configuration can also be utilized when starting a debug session from the Test Explorer implementation of the CMake Tools Extension. An example of this will be shown later in the documentation.
+has the program set to `${command:debugger.openFileIf}`. This essentially means that if you start debugging with these configuration (by for example pressing "F5" on the keyboard), it will launch a mixed language debug session from the file among the editor tabs where the type cursor is. Such a file would typically be a unit test for a device model, or a script that would perhaps launch a Simics target. One can of course hard-code this field to the absolute path of say a unit test. The `ctest` ensures that this debug configuration can also be utilized when starting a debug session from the Test Explorer implementation of the CMake Tools Extension. An example of this will be shown later in the documentation.
 
 The `attach` configuration,
 
@@ -117,7 +117,7 @@ The `attach` configuration,
 }
 ```
 
-, has the `processId` field set to `${command:debugger.pickSimicsProcess}`. This results in when starting the debugger with this debug configuration, a process picker will appear if there at least one Simics process is running on the host machine (the Simics process have been started from the Simics in). This makes it simple to attach to an existing Simics process for a mixed language debug session.
+has the `processId` field set to `${command:debugger.pickSimicsProcess}`. This results in when starting the debugger with this debug configuration, a process picker will appear if there at least one Simics process is running on the host machine (the Simics process have been started from the Simics in). This makes it simple to attach to an existing Simics process for a mixed language debug session.
 
 ### Debug
 
