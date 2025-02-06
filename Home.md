@@ -119,6 +119,10 @@ The `attach` configuration,
 
 has the `processId` field set to `${command:debugger.pickSimicsProcess}`. When starting the debugger with this `processId`, a process picker will appear if there is at least one Simics process running on the host machine (should be Simics processes that are running the Simics executable found in the project). This makes it simple to attach to an existing Simics process for a mixed language debug session.
 
+#### Requirements on Test
+
+There is a requirement for test files when using the `launch` debugger; the `simics` module must be imported before any other module provided by Simics.
+
 ### Debug
 
 The following section includes some examples of how a mixed language debug session can be started. Note that are more ways of actually triggering the start of a debug session rather than pressing the play button as done in some the examples. One can also press F5 on the keyboard to start a debugging session using the currently selected debug configuration in the "Run and Debug" tab of the VS Code Activity Bar. Another option is to press F1 and start typing "Select and Start Debugging".
