@@ -117,7 +117,7 @@ The `attach` configuration,
 }
 ```
 
-has the `processId` field set to `${command:debugger.pickSimicsProcess}`. This results in when starting the debugger with this debug configuration, a process picker will appear if there at least one Simics process is running on the host machine (the Simics process have been started from the Simics in). This makes it simple to attach to an existing Simics process for a mixed language debug session.
+has the `processId` field set to `${command:debugger.pickSimicsProcess}`. When starting the debugger with this `processId`, a process picker will appear if there is at least one Simics process running on the host machine (should be Simics processes that are running the Simics executable found in the project). This makes it simple to attach to an existing Simics process for a mixed language debug session.
 
 ### Debug
 
