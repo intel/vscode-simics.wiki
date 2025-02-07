@@ -40,11 +40,11 @@ The extension makes it convenient to write DML 1.4 based code with the help of D
 #### Examples
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/abf05a67-c9fa-4b94-98a5-19a676986ad0" alt="syntax" width="75%"/>
+  <img src="https://github.com/user-attachments/assets/abf05a67-c9fa-4b94-98a5-19a676986ad0" alt="syntax" width="90%"/>
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/7ecd432f-df4f-4f54-bed4-04abba3d918f" alt="goto" width="75%"/>
+  <img src="https://github.com/user-attachments/assets/7ecd432f-df4f-4f54-bed4-04abba3d918f" alt="goto" width="90%"/>
 </p>
 
 #### Language Server Requirements
