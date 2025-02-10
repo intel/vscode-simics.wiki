@@ -1,6 +1,6 @@
 # Simics Modeling Extension
 
-The Simics modeling extension is a collection of capabilities helping model developers to become more effective in implementing, debugging and testing Simics device models. It contains/will contain the following high level features:
+The Simics modeling extension is a collection of capabilities helping model developers to become more effective in implementing, debugging and testing Simics device models. It contains or will contain the following high level features:
 
 * Simics project awareness
 * DML-1.4 awareness (language server, linting, syntax highlighting and snippets)
@@ -49,7 +49,26 @@ The extension makes it convenient to write DML 1.4 based code with the help of D
 
 #### Language Server Requirements
 
-DLS is started automatically when a DML file is opened. For all of the features of the language server to work properly, a `dml_compile_commands.json` file must be generated (analogous to `compile_commands.json` which is frequently utilized by C/C++ language servers). A `dml_compile_commands.json` file can only be (automatically) generated for CMake based Simics projects. Thus, the full capabilities DLS is not supported for Makefile based Simics projects. For CMake based Simics projects, setting the CMake cache variable `CMAKE_EXPORT_COMPILE_COMMANDS` to `1` or `On`/`ON` during CMake configuration will ensure that a properly populated `dml_compile_commands.json` file is created and will be placed at the top level of the CMake build tree (also known as `CMAKE_BINARY_DIR`).
+DLS is started automatically when a DML file is opened. For all of the features of the language server to work properly, a `dml_compile_commands.json` file must be generated (analogous to `compile_commands.json` which is frequently utilized by C/C++ language servers). A `dml_compile_commands.json` file can only be (automatically) generated for CMake based Simics projects. Thus, the full capabilities DLS is not supported for Makefile based Simics projects. For CMake based Simics projects, setting the CMake cache variable `CMAKE_EXPORT_COMPILE_COMMANDS` to `1` or `On`/`ON` during CMake configuration will ensure that a properly populated `dml_compile_commands.json` file is created and will be placed at the top level of the CMake build tree (also known as `CMAKE_BINARY_DIR`). Cache variables for CMake configuration can be set in different ways. When it comes to `CMAKE_EXPORT_COMPILE_COMMANDS`, the CMake Tools extension will automatically set it if configuring with no preset. If [presets](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html), are used, it's worth setting up a preset that sets the `CMAKE_EXPORT_COMPILE_COMMANDS` cache variable:
+
+```json
+{
+    "version": 2,
+    "configurePresets": [
+        {
+            "name": "debug-compile-commands",
+            "displayName": "Produce compile_commands.json",
+            "inherits": [
+                "<an-existing-debug-preset>"
+            ],
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "TRUE",
+            }
+        }
+    ]
+}
+
+```
 
 The extension needs to know the location of the `dml_compile_commands.json` file in order to propagate this information to DLS when it eventually launches it. This is automatically handled when using the CMake Tools Extension to configure the CMake based Simics project. If CMake is invoked in a CLI using `cmake` to configure/build the project, then the extension's `simics-modeling.dls.compileInfoPath` configuration parameter must be set to the absolute path of the `dml_compile_commands.json` file in the `settings.json` file of the VS Code Workspace.
 
@@ -65,9 +84,13 @@ DLS supports linting which is [configurable](https://github.com/intel/dml-langua
 
 There's a command in the extension that restarts the Language Server. Use the keyboard shortcut `F1` and start typing "Restart the DML language server".
 
+## Simics Python Awareness
+
+The extension automatically adds applicable paths containing Simics Python libraries to the `python.analysis.extraPaths` parameter in `settings.json` so that the Python language server in VS Code, Pylance, can provide language server features for Python libraries provided by Simics. This simplifies writing unit tests and platform scripts in Python greatly. Simics normally automatically imports a number of packages and functions (such as `simics` and `conf`). This is not the case with Pylance, so code that references e.g. pre_conf objects in `conf`. or SIM_ functions will result in undefined variable errors reported. As a workaround you may import those packages explicitly and avoid using the bare SIM_ functions. Note that for debugging, the `import simics` statement should be placed before all other imports of Simics modules.
+
 ## Debugging
 
-The Simics Modeling Extension supports debugging Python and DML/C/C++ simultaneously. This can be very helpful to modelers who are writing their models in DML and the unit tests for the models in Python. As being able to have a debugger attached to both the test context and the device model context creates a powerful setup for debugging a device model. This can also be used to debug a model while running a platform, essentially debugging a model that is exercised by software running in a Simics target.
+The Simics Modeling Extension supports debugging Python and DML/C/C++ simultaneously. This can be very helpful to modelers who are writing their models in DML and the unit tests for the models in Python. The ability to have to have a debugger attached to both the test context and the device model context creates a powerful setup for debugging a device model. This can also be used to debug a model while running a platform, essentially debugging a model that is exercised by software running in a Simics target.
 
 The `type` for the debuggers provided by this extension is `simicsdbg`. It has support for two `request`s, `launch` and `attach`. `launch` should be used when you want to start a debugging session by running a test or script. `attach` should be used when you have a Simics session already running, and you want to have a debugging session on that existing Simics process.
 
@@ -121,7 +144,16 @@ has the `processId` field set to `${command:debugger.pickSimicsProcess}`. When s
 
 #### Requirements on Test
 
-There is a requirement for test files when using the `launch` debugger; the `simics` module must be imported before any other module provided by Simics.
+There is a requirement for test files when using the `launch` debugger; the `simics` module must be imported before any other module provided by Simics. Example:
+
+```python
+import simics
+import conf
+
+# other imports
+
+# implementation
+```
 
 ### Debug
 
@@ -157,7 +189,7 @@ Note that hitting a breakpoint stops the Simics process and thus the simulation.
 
 ## Coverage
 
-This section will show an example of how coverage can be displayed in the editor when using the CMake Tools extension in a Simics project. It's the CMake Tools extension that provides this functionality, but was in fact implemented in that extension by developers of this extension. This has been merged to the `main` branch but at the time of writing this, a new release of the CMake Tools extension has not been made yet. Therefore, to do this, you currently would have to switch to the Pre-release version of the CMake Tools extension in the VS Code Marketplace.
+This section will show an example of how coverage can be displayed in the editor when using the CMake Tools extension in a Simics project. It's the CMake Tools extension that provides this functionality, but was in fact implemented in that extension by developers of this extension. This has been [merged](https://github.com/microsoft/vscode-cmake-tools/pull/4094)to the `main` branch but at the time of writing this, a new release of the CMake Tools extension has not been made yet. Therefore, to do this, you currently would have to switch to the Pre-release version of the CMake Tools extension in the VS Code Marketplace.
 
 Simics has a CMake Coverage module that can be added to CMake based Simics projects. Of course, one can build their own coverage infrastructure, but the module that is provided by Simics serves as a good starting point. Refer to the "Coverage with GCOV/LCOV" section of the CMake chapter in the Simics documentation for more details on how to use this in a Simics project. Assuming the Coverage module provided by Simics is utilized, in the `settings.json` file of the VS Code Workspace add the following configuration parameters (where `<cmake-binary-dir>` is replaced by the relative path relative from Workspace Root directory to the top-level CMake build tree, commonly "build"):
 
@@ -174,10 +206,6 @@ To run tests in a mode that adds coverage related information to the editor, go 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/7e38da24-536c-4de9-afd7-b49fb66d2a63" alt="coverage" width="90%"/>
 </p>
-
-## Simics Python Awareness
-
-The extension automatically adds applicable paths containing Simics Python libraries to the `python.analysis.extraPaths` parameter in `settings.json` so that the Python language server in VS Code, Pylance, can provide language server features for Python libraries provided by Simics. This simplifies writing unit tests and platform scripts in Python greatly.
 
 ## Miscellaneous
 
