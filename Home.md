@@ -57,7 +57,7 @@ DLS is started automatically when a DML file is opened. For all of the features 
     "configurePresets": [
         {
             "name": "debug-compile-commands",
-            "displayName": "Produce compile_commands.json",
+            "displayName": "Debug with compile_commands",
             "inherits": [
                 "<an-existing-debug-preset>"
             ],
