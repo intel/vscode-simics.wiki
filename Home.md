@@ -35,7 +35,7 @@ The extension includes several helpful features for writing DML 1.4 code. This i
 
 ### DML Language Server (DLS)
 
-The extension makes it convenient to write DML 1.4 based code with the help of DLS, syntax highlighting and snippets. DLS provides powerful features such as _Go to Definition_ on types, _Go to references_, syntax error messages in the editor, error messages for templates instantiated incorrectly, a configurable [linter](https://github.com/intel/dml-language-server/blob/main/example_files/example_lint_cfg.README) and more. The implementation of DLS resides in a separate [repo](https://github.com/intel/dml-language-server). Feature requests and bug reports that are related to the language server should be submitted to the [issue tracker](https://github.com/intel/dml-language-server/issues) of that repo.
+The extension makes it convenient to write DML 1.4 based code with the help of the DLS, syntax highlighting and snippets. DLS provides powerful features such as _Go to Definition_, _Go to references_, syntax error messages in the editor, error messages for templates instantiated incorrectly, a configurable [linter](https://github.com/intel/dml-language-server/blob/main/example_files/example_lint_cfg.README) and more. The implementation of DLS resides in a separate [repo](https://github.com/intel/dml-language-server). Feature requests and bug reports that are related to the language server should be submitted to the [issue tracker](https://github.com/intel/dml-language-server/issues) of that repo.
 
 #### Examples
 
@@ -49,7 +49,7 @@ The extension makes it convenient to write DML 1.4 based code with the help of D
 
 #### Language Server Requirements
 
-DLS is started automatically when a DML file is opened. For all of the features of the language server to work properly, a `dml_compile_commands.json` file must be generated (analogous to `compile_commands.json` which is frequently utilized by C/C++ language servers). A `dml_compile_commands.json` file can only be (automatically) generated for CMake based Simics projects. Thus, the full capabilities DLS is not supported for Makefile based Simics projects. For CMake based Simics projects, setting the CMake cache variable `CMAKE_EXPORT_COMPILE_COMMANDS` to `1`,`TRUE`,`On` or `ON` during CMake configuration will ensure that a properly populated `dml_compile_commands.json` file is created and will be placed at the top level of the CMake build tree (also known as `CMAKE_BINARY_DIR`). Cache variables for CMake configuration can be set in different ways. When it comes to `CMAKE_EXPORT_COMPILE_COMMANDS`, the CMake Tools extension will automatically set it if configuring with no preset. If [presets](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html) are used, it's worth setting up a preset that sets the `CMAKE_EXPORT_COMPILE_COMMANDS` cache variable:
+DLS is started automatically when a DML file is opened. For all of the features of the language server to work properly, a `dml_compile_commands.json` file must be generated (analogous to `compile_commands.json` which is frequently utilized by C/C++ language servers). A `dml_compile_commands.json` file can only be (automatically) generated for CMake based Simics projects. Thus, the full capabilities of the DLS are not supported for Makefile based Simics projects. For CMake based Simics projects, setting the CMake cache variable `CMAKE_EXPORT_COMPILE_COMMANDS` to `1`,`TRUE`,`On` or `ON` during CMake configuration will ensure that a properly populated `dml_compile_commands.json` file is created and will be placed at the top level of the CMake build tree (also known as `CMAKE_BINARY_DIR`). Cache variables for CMake configuration can be set in different ways. When it comes to `CMAKE_EXPORT_COMPILE_COMMANDS`, the CMake Tools extension will automatically set it if configuring with no preset. If [presets](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html) are used, it's worth setting up a preset that sets the `CMAKE_EXPORT_COMPILE_COMMANDS` cache variable:
 
 ```json
 {
@@ -74,7 +74,7 @@ The extension needs to know the location of the `dml_compile_commands.json` file
 
 #### Language Server Context
 
-DLS operates on a device level scope. This means that to get the full functionality of DLS, a DML file that has a `device` declaration must be opened. After this has been done, all the language server features supported by DLS will work accordingly in other DML files as well that are imported by this device.
+DLS operates on a device level scope. This means that to get the full functionality of DLS, a DML file that has a `device` declaration must be opened. After this has been done, all the language server features supported by DLS will work accordingly in other DML files as well that are imported by this device. For files that are not imported by any open 'device' file, only non-semantic information is available (such as syntax errors and linting feedback).
 
 #### Linting
 
