@@ -74,7 +74,7 @@ The extension needs to know the location of the `dml_compile_commands.json` file
 
 ```json
 {
-    "simics-modeling.dls.compileInfoPath": "${workspaceFolder}/<cmake-binary-dir>/dml_compile_commands.json",
+    "simics-modeling.dls.compileInfoPath": "${workspaceFolder}/<cmake-binary-dir>/dml_compile_commands.json"
 }
 ```
 
