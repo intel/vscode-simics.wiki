@@ -127,8 +127,7 @@ Taking a closer look at the configurations themselves, we see that the snippet f
         "cmakeTestArgs": [
             "${cmake.testArgs}"
         ]
-    },
-    "internalConsoleOptions": "neverOpen"
+    }
 }
 ```
 
