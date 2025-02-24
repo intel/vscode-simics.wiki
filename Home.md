@@ -194,7 +194,7 @@ Note that hitting a breakpoint stops the Simics process and thus the simulation.
 
 ## Coverage
 
-This section will show an example of how coverage can be displayed in the editor when using the CMake Tools extension in a Simics project. It's the CMake Tools extension that provides this functionality, but was in fact implemented in that extension by developers of this extension. This work has been [merged](https://github.com/microsoft/vscode-cmake-tools/pull/4094), but at the time of writing this, a new release of the CMake Tools extension has not been made yet. Therefore, to do this, you currently would have to switch to the Pre-release version of the CMake Tools extension in the VS Code Marketplace.
+This section will show an example of how coverage can be displayed in the editor when using the CMake Tools extension in a Simics project. It's the CMake Tools extension that provides this functionality, but was in fact [implemented](https://github.com/microsoft/vscode-cmake-tools/pull/4094) in that extension by developers of this extension. To utilize this feature, version 1.20.52 or later of the CMake Tools extension is required.
 
 Simics has a CMake Coverage module that can be added to CMake based Simics projects. Of course, one can build their own coverage infrastructure, but the module that is provided by Simics serves as a good starting point. Refer to the "Coverage with GCOV/LCOV" section of the CMake chapter in the Simics documentation for more details on how to use this in a Simics project. Assuming the Coverage module provided by Simics is utilized, in the `settings.json` file of the VS Code Workspace add the following configuration parameters:
 
