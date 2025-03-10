@@ -131,7 +131,7 @@ Taking a closer look at the configurations themselves, we see that the snippet f
 }
 ```
 
-has the program set to `${command:debugger.openFileIf}`. This essentially means that if you start debugging with these configuration (by for example pressing "F5" on the keyboard), it will launch a mixed language debug session from the file among the editor tabs where the type cursor is. Such a file would typically be a unit test for a device model, or a script that would perhaps launch a Simics target. One can of course hard-code this field to the absolute path of say a unit test. The `ctest` ensures that this debug configuration can also be utilized when starting a debug session from the Test Explorer implementation of the CMake Tools Extension. An example of this can be found at [Using the CMake Tools Test Explorer View](#using-the-cmake-tools-test-explorer-view).
+has the program set to `${command:debugger.openFileIf}`. This essentially means that debugging is started with this configuration (by for example pressing "F5" on the keyboard), a mixed language debug session will be started using the file among the editor tabs where the type cursor is. Such a file would typically be a unit test for a device model, or a script that would perhaps launch a Simics target. One can of course hard-code this field to the absolute path of say a unit test. The `ctest` ensures that this debug configuration can also be utilized when starting a debug session from the Test Explorer implementation of the CMake Tools Extension. An example of this can be found at [Using the CMake Tools Test Explorer View](#using-the-cmake-tools-test-explorer-view).
 
 The `attach` configuration,
 
