@@ -145,7 +145,11 @@ The `attach` configuration,
 }
 ```
 
-has the `processId` field set to `${command:debugger.pickSimicsProcess}`. When starting the debugger with this `processId`, a process picker that only shows active Simics processes will appear if there is at least one Simics process running on the host machine (should be Simics processes that are running the Simics executable found in the project). This makes it simple to attach to an existing Simics process for a mixed language debug session.
+has the `processId` field set to `${command:debugger.pickSimicsProcess}`. When starting the debugger with this `processId`, a process picker that only shows active Simics processes will appear if there is at least one Simics process running on the host machine (should be Simics processes that are running the Simics executable found in the project). This makes it simple to attach to an existing Simics process for a mixed language debug session. This however only works when running the extension on Linux (including using the Remote - SSH extension). On Windows, the process picker will simply revert to the default VS Code process picker which shows all the processes running on the host.
+
+#### Frame Filtering
+
+The extension by default enables a GDB frame filter which filters the call stack view in VS Code for the `cppdbg` debugger. This filter removes unnecessary frames from the call stack view and demangles some DML function names. This can be disabled by setting the `enableFrameFilter` parameter to `false` in debug configurations of type `simicsdbg`.
 
 #### Requirements on Test
 
