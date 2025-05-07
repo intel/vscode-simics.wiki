@@ -92,7 +92,7 @@ There's a command in the extension that restarts the Language Server. Use the ke
 
 ## Simics Python Awareness
 
-The extension automatically adds applicable paths containing Simics Python libraries to the `python.analysis.extraPaths` parameter in `settings.json` so that the Python language server in VS Code, Pylance, can provide language server features for Python libraries provided by Simics. This simplifies writing unit tests and platform scripts in Python greatly. Simics normally automatically imports a number of packages and functions (such as `simics` and `conf`). This is not the case with Pylance, so code that references e.g. pre_conf objects in `conf`. or SIM_ functions will result in undefined variable errors reported. As a workaround you may import those packages explicitly and avoid using the bare SIM_ functions. Note that for debugging, the `import simics` statement should be placed before all other imports of Simics modules.
+The extension automatically adds applicable paths containing Simics Python libraries to the `python.analysis.extraPaths` parameter in `settings.json` so that the Python language server in VS Code, Pylance, can provide language server features for Python libraries provided by Simics. This simplifies writing unit tests and platform scripts in Python greatly. Simics normally automatically imports a number of packages and functions (such as `simics` and `conf`). This is not the case with Pylance, so code that references e.g. pre_conf objects in `conf`. or SIM_ functions will result in undefined variable errors reported. As a workaround you may import those packages explicitly and avoid using the bare SIM_ functions.
 
 ## Debugging
 
