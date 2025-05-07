@@ -149,7 +149,7 @@ has the `processId` field set to `${command:debugger.pickSimicsProcess}`. When s
 
 #### Frame Filtering
 
-The extension by default enables a GDB frame filter which filters the call stack view in VS Code for the `cppdbg` debugger. This filter removes unnecessary frames from the call stack view and demangles some DML function names. This can be disabled by setting the `enableFrameFilter` parameter to `false` in debug configurations of type `simicsdbg`.
+The extension has a GDB frame filter which filters the call stack view in VS Code for the `cppdbg` debugger. This filter removes unnecessary frames from the call stack view and demangles some DML function names. This can be enabled by setting the `enableFrameFilter` parameter to `true` in debug configurations of type `simicsdbg`. Note that this is a preview feature and has in some scenarios resulted in debugging hanging when a breakpoint is hit.
 
 ### Debug
 
