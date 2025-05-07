@@ -151,19 +151,6 @@ has the `processId` field set to `${command:debugger.pickSimicsProcess}`. When s
 
 The extension by default enables a GDB frame filter which filters the call stack view in VS Code for the `cppdbg` debugger. This filter removes unnecessary frames from the call stack view and demangles some DML function names. This can be disabled by setting the `enableFrameFilter` parameter to `false` in debug configurations of type `simicsdbg`.
 
-#### Requirements on Test
-
-There is a requirement for test files when using the `launch` debugger; the `simics` module must be imported before any other module provided by Simics. Example:
-
-```python
-import simics
-import conf
-
-# other imports
-
-# implementation
-```
-
 ### Debug
 
 The following section includes some examples of how a mixed language debug session can be started. Note that are more ways of actually triggering the start of a debug session rather than pressing the play button as done in some the examples. One can also press F5 on the keyboard to start a debugging session using the currently selected debug configuration in the "Run and Debug" tab of the VS Code Activity Bar. Another option is to press F1 and start typing "Select and Start Debugging".
