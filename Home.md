@@ -18,6 +18,7 @@ There are a few requirements for running the Simics Modeling Extension.
 - The Microsoft [C/C++ Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools-extension-pack)
 - The Microsoft [Python Extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python)
 - Simics 7.30.0 or higher for host Python usage (not required when using Python included with Simics)
+- Host Python (version 3.12 or later) must be used for multi-threaded Python debugging
 
 It's good to have an understanding of VS Code Workspaces and how debugging works in VS Code. It's also good to be familiarized with the [CMake Tools Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools) (included with the C/C++ Extension Pack).
 
